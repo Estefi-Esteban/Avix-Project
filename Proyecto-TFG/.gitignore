@@ -1,0 +1,52 @@
+# --- Entornos Virtuales ---
+# Ignora la carpeta del entorno para que no pese el repo
+.venv/
+venv/
+env/
+ENV/
+bin/
+lib/
+develop-eggs/
+dist/
+eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+
+# --- Python & Caches ---
+# Archivos compilados y caches de ejecución
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Bases de Datos (SQLAlchemy) y Docker---
+# Ignora archivos de base de datos local (SQLite)
+*.db
+*.sqlite
+*.sqlite3
+db_data/
+postgres_data/
+
+# --- Alembic ---
+# No queremos ignorar las migraciones (son necesarias), 
+# pero sí archivos temporales o de configuración sensible.
+# NOTA: alembic/versions/ SÍ debe ir al repo.
+alembic/env.pyc
+
+# --- Variables de Entorno (¡Muy importante!) ---
+# Nunca subas tus credenciales o llaves API
+.env
+.flaskenv
+*.env.local
+
+# --- Logs y archivos temporales ---
+*.log
+*.tmp
+*.bak
