@@ -1,0 +1,17 @@
+Django>=4.0
+psycopg2-binary
+SQLAlchemy
+uvicorn[standard]
+fastapi
+google-generativeai
+httpx
+PyPDF2
+python-multipart
+ddgs
+bcrypt
+daphne==3.0.0
+channels==3.0.5
+PyPDF2
+pdfkit
+python-dotenv
+    

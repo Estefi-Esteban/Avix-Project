@@ -1,0 +1,265 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Herramienta de Accesibilidad Mejorada</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/stylesMenuAcces.css' %}">
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="logo-area">
+      <span class="brand-name" data-lectura="Nombre Marca AVIX">AVIX</span>
+    </div>
+
+    <nav class="nav">
+      <ul>
+        <li><a href="{% url 'index' %}" data-lectura="Enlace al inicio">Inicio</a></li>
+        <li><a href="{% url 'dashboard' %}" data-lectura="Enlace al dashboard">Dashboard</a></li>
+        <li><a href="{% url 'chat' %}" data-lectura="Enlace al chat">Chat</a></li>
+      </ul>
+    </nav>
+
+    <div class="user-actions">
+      <div class="user-dropdown">
+        <span id="userName" data-lectura="Boton iniciar sesion">Iniciar sesión</span>
+        <div id="dropdownContent" class="dropdown-content">
+          <a href="#" id="logout">Cerrar sesión</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="modal" id="authModal">
+    <div class="modal-content">
+      <div class="modal-left">
+        <h2>Crear Cuenta</h2>
+        <form id="registerForm" method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          <input type="text" id="register-username" name="username" placeholder="Nombre de Usuario" required data-lectura="Nombre de usuario">
+          <input type="email" id="register-email" name="email" placeholder="Correo Electrónico" required data-lectura="Correo electronico">
+          <input type="password" id="register-password" name="password" placeholder="Contraseña" required data-lectura="Contraseña">
+
+          <select id="register-disability-type" name="disability_type_id" data-lectura="Desplegable tipos discapacidad">
+            <option value="">Selecciona un tipo de discapacidad</option>
+            {% for disability in disability_types %}
+            <option value="{{ disability.id }}">{{ disability.type_name }}</option>
+            {% endfor %}
+          </select>
+
+          <label for="custom_disability">O ingresa tu tipo de discapacidad</label>
+          <input type="text" id="custom_disability" name="custom_disability"
+            placeholder="Escribe tu tipo de discapacidad">
+
+          <button type="submit" data-lectura="Boton registrarse">Registrarse</button>
+        </form>
+      </div>
+
+      <div class="modal-right">
+        <h2>Iniciar Sesión</h2>
+        <form id="loginForm" method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          <input type="email" id="login-email" name="email" placeholder="Correo Electrónico" required data-lectura="Correo electronico">
+          <input type="password" id="login-password" name="password" placeholder="Contraseña" required data-lectura="Contraseña">
+          <button type="submit" data-lectura="Boton Iniciar Sesion">Entrar</button>
+        </form>
+      </div>
+      <span class="close" id="closeModal" data-lectura="Cerrar Modal Sesion">&times;</span>
+    </div>
+  </div>
+
+  <button id="accessibility-toggle" data-lectura="Boton herramienta accesibilidad">
+    <i class="fa-solid fa-universal-access"></i>
+  </button>
+  <!-- Botón de chat -->
+  <a href="{% url 'chat' %}" class="accessibility-chat-toggle" data-lectura="Boton Enlace al chat">
+    <i class="fa-solid fa-robot"></i>
+  </a>
+
+
+  <section class="info-section">
+    <div class="info-container">
+      <div class="info-text">
+        <h2>¿Qué es AVIX?</h2>
+        <p>
+          AVIX es una plataforma dedicada a mejorar la accesibilidad y la calidad de vida de las personas con
+          discapacidad.
+          Con herramientas innovadoras y un enfoque inclusivo, buscamos empoderar a cada usuario para que disfrute de un
+          acceso
+          igualitario a la tecnología y servicios.
+        </p> <br>
+        <p>
+          Nuestra misión es facilitar la interacción digital mediante funciones como lectura en voz alta, aumento de
+          contraste,
+          navegación con teclado y soporte para personas con dislexia, todo diseñado para adaptarse a diversas
+          necesidades.
+        </p>
+      </div>
+      <div class="info-image">
+        <img src="{% static 'img/personas.jpg' %}" alt="Personas usando tecnología accesible" aria-label="Personas usando tecnología accesibilidad">
+      </div>
+    </div>
+  </section>
+
+
+  <!-- NOTICIAS -->
+  <section class="news-section">
+    <h2>Últimas Noticias en Accesibilidad</h2>
+    <div id="news-container">
+      <!-- Noticias cargadas aquí -->
+      <p>Cargando noticias...</p>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <h2>Contacto</h2>
+    <p>¿Tienes preguntas o quieres colaborar? Escríbenos:</p>
+    <form id="contact-form" method="post">
+      {% csrf_token %}
+      <input type="text" name="name" placeholder="Tu nombre" required data-lectura="Tu nombre"/>
+      <input type="email" name="email" placeholder="Tu correo electrónico" required data-lectura="Tu correo electronico"/>
+      <textarea name="message" rows="4" placeholder="Tu mensaje" required data-lectura="Tu mensaje informativo"></textarea>
+      <button type="submit" data-lectura="Boton enviar formulario">Enviar</button>
+    </form>
+  </section>
+
+  <footer class="footer">
+    © 2025 AVIX - Herramienta de Accesibilidad
+  </footer>
+
+  <!-- Menú de accesibilidad -->
+  <div class="main-container">
+    <div class="header">Herramienta de Accesibilidad</div>
+
+    <div class="content-container">
+      <!-- Botones de acciones -->
+      <div class="accessibility-btn" data-action="contraste" data-modo="nivel">
+        <div class="checkmark"><i class="fa fa-check"></i></div>
+        <i class="fa-solid fa-desktop"></i>
+        <span>Contraste</span>
+        <div class="level-indicator">
+          <div class="level-bar"></div>
+          <div class="level-bar"></div>
+          <div class="level-bar"></div>
+        </div>
+      </div>
+
+      <div class="accessibility-btn" data-action="agrandar" data-modo="nivel">
+        <div class="checkmark"><i class="fa fa-check"></i></div>
+        <i class="fa-solid fa-font"></i>
+        <span>Agrandar texto</span>
+        <div class="level-indicator">
+          <div class="level-bar"></div>
+          <div class="level-bar"></div>
+          <div class="level-bar"></div>
+        </div>
+      </div>
+
+      <div class="accessibility-btn" data-action="espaciado" data-modo="nivel">
+        <div class="checkmark"><i class="fa fa-check"></i></div>
+        <i class="fa-solid fa-text-width"></i>
+        <span>Espaciado texto</span>
+        <div class="level-indicator">
+          <div class="level-bar"></div>
+          <div class="level-bar"></div>
+          <div class="level-bar"></div>
+        </div>
+      </div>
+
+      <div class="accessibility-btn" data-action="animaciones" data-modo="simple">
+        <div class="checkmark"><i class="fa fa-check"></i></div>
+        <i class="fa-solid fa-circle-pause"></i>
+        <span>Detener animaciones</span>
+        <div class="level-indicator">
+          <div class="level-bar"></div>
+        </div>
+      </div>
+
+      <!-- Modo de navegación -->
+      <div class="accessibility-btn" data-action="navigation-mode" data-modo="nivel">
+        <div class="checkmark"><i class="fa fa-check"></i></div>
+        <i class="fa-solid fa-keyboard"></i>
+        <span>Modo de navegación</span>
+        <div class="level-indicator">
+          <div class="level-bar"></div>
+          <div class="level-bar"></div>
+          <div class="level-bar"></div>
+        </div>
+      </div>
+
+      <!-- Lectura de pantalla -->
+      <div class="accessibility-btn" data-action="screen-reader" data-modo="simple">
+        <div class="checkmark"><i class="fa fa-check"></i></div>
+        <i class="fa-solid fa-volume-up"></i>
+        <span>Lectura de Pantalla</span>
+        <div class="level-indicator">
+          <div class="level-bar"></div>
+        </div>
+      </div>
+
+
+      <div class="accessibility-btn" data-action="dislexia" data-modo="nivel">
+        <div class="checkmark"><i class="fa fa-check"></i></div>
+        <i class="fa-solid fa-d"></i>
+        <span>Apto dislexia</span>
+        <div class="level-indicator">
+          <div class="level-bar"></div>
+          <div class="level-bar"></div>
+          <div class="level-bar"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">© 2025 Herramienta de Accesibilidad</div>
+  </div>
+
+  <script src="{% static 'js/funcionalidadMenuAcces.js' %}"></script>
+  <script src="{% static 'js/modalSesion.js' %}"></script>
+  <script src="{% static 'js/websocket_manager.js' %}"></script>
+  <script>
+    async function loadNews() {
+      try {
+        const response = await fetch("http://localhost:8001/llm/daily_news");
+        if (!response.ok) throw new Error("Error al cargar noticias");
+
+        const news = await response.json();
+        const container = document.getElementById("news-container");
+        container.innerHTML = "";
+
+        if (news.length === 0) {
+          container.innerHTML = "<p>No se encontraron noticias relevantes en este momento.</p>";
+          return;
+        }
+
+        news.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "news-card";
+          card.innerHTML = `
+        <h3>
+          <a href="${item.url}" target="_blank" rel="noopener" aria-label="Leer noticia: ${item.title}">
+            ${item.title}
+          </a>
+        </h3>
+        <p>Accede para más información.</p>
+      `;
+          container.appendChild(card);
+        });
+      } catch (error) {
+        console.error(error);
+        document.getElementById("news-container").innerHTML = "<p>Error al cargar las noticias.</p>";
+      }
+    }
+
+    loadNews();
+
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1448 @@
+/* Modo oscuro */
+ .dark-mode {
+    --background-color: #262626;
+    --text-color: white;
+    --text-footer: white;
+    --bubble-bot: rgb(142, 141, 141);
+    --bubble-user: #c564f9;
+    --prompt: rgb(36, 35, 35);
+    --bubble-icons: rgb(128, 128, 128);
+    --hover-bubbles-prompt: rgb(107, 107, 107);
+    --background-chat: rgb(36, 36, 36, 0.65);
+    --sidebar: rgba(21, 21, 21);
+    --sidebar-bubble: rgb(68, 67, 67);
+    --prompt-input: rgb(39, 39, 39);
+    --color-oink: linear-gradient(90deg, rgba(131, 58, 180, 1) 24%, rgba(29, 221, 253, 1) 50%, rgba(252, 248, 69, 1) 68%);
+} 
+
+.dark-mode .nbr-empresa {
+    color: white;
+}
+
+
+/* Modo claro (por defecto) */
+:root {
+    --background-color: white;
+    --text-color: black;
+    --text-footer: black;
+    --text-nombreEmpresa: black;
+    --bubble-bot: rgba(229, 228, 228, 0.68);
+    --bubble-user: rgba(224, 250, 254, 0.648);
+    --prompt: white;
+    --bubble-icons: rgb(220, 218, 218);
+    --background-chat: rgba(255, 255, 255, 0.3);
+    --sidebar: rgb(232, 234, 235);
+    --sidebar-bubble: rgb(196, 194, 194);
+    --color-oink: linear-gradient(90deg, rgba(0, 72, 255, 1) 20%, rgba(219, 6, 255, 1) 45%, rgba(255, 0, 0, 1) 68%);
+    --hover-bubbles-prompt: #e0e0e0;
+}
+
+
+@import url("https://fonts.googleapis.com/css?family=Red+Hat+Display:400,500,900&display=swap");
+
+#color-button {
+    cursor: pointer;
+    padding: 10px 20px;
+    margin-top: 10px;
+    background-color: #9fafc0;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+.color-inputs label,
+.color-inputs-dark label {
+    display: block;
+    margin-bottom: 5px;
+    margin-top: 15px;
+    font-size: 1em;
+    color: var(--text-color)
+}
+
+/* Entrada de color */
+.color-inputs input[type="color"],
+.color-inputs-dark input[type="color"] {
+    border: none;
+    height: 40px;
+    width: 37px;
+    padding: 5px;
+    margin-bottom: 15px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+}
+
+
+.color-inputs input[type="color"]::-webkit-color-swatch-wrapper,.color-inputs-dark input[type="color"]::-webkit-color-swatch-wrapper {
+    border-radius: 50%;        
+}
+
+.color-inputs input[type="color"]::-webkit-color-swatch, .color-inputs-dark input[type="color"]::-webkit-color-swatch {
+    border-radius: 50%;      
+}
+
+.color-inputs input[type="color"]:focus, .color-inputs-dark input[type="color"]:focus {
+
+    outline: none;
+    border: 2px solid #3498db;
+}
+
+.themes-container {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    background-color: rgb(223, 221, 221);
+}
+button.boton-personalizacion{
+    background-color: var(--bubble-bot) !important;
+}
+#mensajeThemas{
+    font-size: medium;
+    font-family: sans-serif;
+    font-weight: bolder;
+    color: var(--text-color);
+}
+.theme {
+    width: 48%;
+    /* Ajusta el tamaño de los bloques de los temas */
+}
+
+.gradient-1 {
+    background: linear-gradient(45deg, #FF5733, #FFC300, #FF6F61);
+}
+
+.gradient-2 {
+    background: linear-gradient(45deg, #33FF57, #33FFF3, rgb(246, 246, 131));
+}
+
+.gradient-3 {
+    background: linear-gradient(90deg, #41f8f2, #91b3fa, #f733b9);
+    ;
+}
+
+.gradient-4 {
+    background: linear-gradient(45deg, #33C3FF, #33FF9F, #159957);
+}
+
+.gradient-5 {
+    background: linear-gradient(45deg, #5733FF, #FF33A8, #FFC300);
+}
+
+.gradient-6 {
+    background: linear-gradient(45deg, rgba(0, 72, 255, 1) 20%, rgba(219, 6, 255, 1) 45%, rgba(255, 0, 0, 1) 68%);
+}
+
+.gradient-7 {
+    background: linear-gradient(45deg, #c56164, #fca58c, #fc39c4);
+}
+
+.gradient-8 {
+    background: linear-gradient(45deg, #f05129, #feb47b, #407ff4);
+}
+
+.gradient-9 {
+    background: linear-gradient(45deg, #00c6ff, #0072ff, #f7971e);
+}
+
+.gradient-10 {
+    background: linear-gradient(45deg, #67ff5c, #0982ce, #b55de5);
+}
+
+.gradient-11 {
+    background: linear-gradient(45deg, rgba(131, 58, 180, 1) 24%, rgba(29, 221, 253, 1) 50%, rgba(252, 248, 69, 1) 68%);
+}
+
+/* ESTILOS PARA EL INPUT DEL CHAT */
+.input-container {
+    width: 65%;
+    margin: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.chat-input {
+    width: 100%;
+    background: var(--prompt);
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    padding: 12px 15px;
+    box-shadow: 10px 10px 10px rgba(35, 35, 35, 0.1);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.chat-input textarea {
+    width: calc(100% - 20px);
+    border: none;
+    outline: none;
+    resize: none;
+    font-size: 14px;
+    padding: 5px;
+    border-radius: 20px;
+    min-height: 45px;
+    max-height: 100px;
+    overflow-y: auto;
+    background-color: var(--prompt-input);
+    color: var(--text-color)
+}
+
+.chat-options {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.botones-izquierda{
+    position: relative;
+}
+
+.option-button {
+    background: var(--bubble-icons);
+    color: var(--text-color);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    display: inline-block;
+    /* Mostrar los botones por defecto */
+}
+
+.option-button:hover {
+    background-color: #cce4ff; /* azul clarito al pasar mouse */
+    color: #004aad;
+}
+
+.option-button.active {
+    border: 2px solid #007bff;
+    box-shadow: 0 0 10px #007bff, 0 0 20px #007bff55;
+}
+
+.more-options-button {
+    display: none;
+    /* Ocultar el botón de tres puntos por defecto */
+}
+
+/* === MENÚ DESPLEGABLE === */
+.more-options {
+    display: none;
+    position: absolute;
+    bottom: 60px;
+    right: 10px;
+    /* Ajustar posición horizontal */
+    background-color: var(--bubble-bot);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    z-index: 1000000000000000000;
+    min-width: 150px;
+    /* Definir un ancho mínimo para el contenedor */
+    transition: all 0.3s ease-in-out;
+}
+
+.more-options .option-button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 8px 12px;
+    margin-bottom: 5px;
+    background-color: var(--bubble-icons);
+}
+
+.more-options.show{
+    display: block !important;
+}
+
+.send-button {
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.send-button:hover {
+    background: #333;
+}
+
+.send-button i {
+    font-size: 16px;
+}
+
+/* FINALIZA ESTILOS PARA EL INPUT */
+
+
+/* ESTILOS PARA MENSAJES CONVERSACION */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    width: 100vw;
+    background-color: var(--background-color);
+    overflow: hidden;
+    position: fixed;
+    -ms-overflow-style: none;
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+    background-color: var(--background-color);
+}
+
+.header {
+    margin-left: 10%;
+    margin-top: 10px;
+}
+
+.imagen {
+    width: 45%;
+}
+
+.btn-fosforo {
+    z-index: 466;
+    width: 4%;
+    background-color: rgba(255, 255, 255, 0);
+    border: none;
+    cursor: pointer;
+}
+
+.logo {
+    width: 100px;
+    height: 35px;
+    margin-top: 3px;
+    margin-right: 10px;
+    margin-left: -10px;
+}
+.nbr-empresa {
+    color: black;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 1.5rem; /* Tamaño más grande para que se note como logo */
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+
+/*FINALIZA ESTILOS DE MENSAJES CONVERSACION*/
+
+/*Barra lateral*/
+
+.conversacion i {
+    font-size: 18px;
+    color: var(--text-color);
+    position: relative;
+    top: 1px;
+}
+
+/* Antiguos estilos del boton de Nueva coonversacion */
+/*button#Nueva-conversacion {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    border: none;
+    margin-top: 8px;
+    padding: 2px;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button#Nueva-conversacion:hover {
+    background-color: var(--bubble-icons);
+}*/
+
+.btn-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+  }
+  
+.icon-btn {
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(45deg, #1a365d, #2a5298);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 8px rgba(26, 54, 93, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+  
+.icon-btn:hover {
+    transform: rotate(8deg) scale(1.1);
+    box-shadow: 0 6px 12px rgba(26, 54, 93, 0.3);
+    background: linear-gradient(45deg, #2a5298, #3b6cb0);
+}
+  
+.icon-btn:active {
+    transform: scale(0.95);
+}
+  
+.advanced-icon {
+    width: 33px;
+    height: 33px;
+    color: #ffffff;
+    transition: transform 0.3s ease;
+}
+  
+.icon-btn:hover .advanced-icon {
+    transform: scale(1.05) translateY(-2px);
+}
+
+/* Estilos para las conversaciones */
+.conversacion {
+    border-bottom: 1px solid var(--background-color);
+    background-color: var(--sidebar-bubble);
+    color: var(--text-color);
+    padding: 10px;
+    margin: 5px 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.3s ease;
+    border-radius: 10px;
+}
+
+.menu-icon {
+    margin-right: 8px;
+    flex-shrink: 0;  /* No se encoge */
+}
+
+.conversation-title {
+    flex-grow: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+
+/* Efecto hover para las conversaciones */
+.conversacion:hover {
+    background-color: var(--bubble-bot);
+}
+
+/* Estilo para el menú contextual */
+.menu-contextual {
+    display: none;
+    max-width: 275px;
+    position: absolute;
+    background-color: rgb(190, 180, 180);
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    min-width: 166px;
+    padding: 2px;
+}
+
+.menu-contextual ul li {
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.menu-contextual ul li svg {
+    vertical-align: middle;
+    margin-left: 5px;
+    margin-right: 8px;
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+.menu-contextual ul li #estrella-favoritos {
+    fill: #ffcc00;
+}
+
+.menu-contextual ul li #del-conver path {
+    fill: red;
+    stroke: red;
+}
+
+.menu-contextual li:hover {
+    background-color: #f0f0f0;
+}
+
+
+#del-conver {
+    vertical-align: middle;
+    margin-right: 8px;
+    width: 17px;
+    height: 17px;
+    fill: #ff0000
+}
+
+
+/* Estilos para la barra fija (ajustada a la izquierda) */
+.barra-izquierda {
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.5);
+    width: 0px;
+    height: 100%;
+    background-color: var(--sidebar);
+    padding: 10px;
+    box-sizing: border-box;
+    z-index: 1001;
+    display: none;
+    transition: width 0.3s ease;
+    /* Transición suave para el cambio de tamaño */
+}
+
+.barra-encabezado {
+    border-radius: 10px;
+}
+
+.barra-izquierda .barra-encabezado * {
+    position: relative;
+    left: 21%;
+    align-items: center;
+}
+
+.barra-cuerpo {
+    border-radius: 10px;
+    padding: 2px;
+    overflow: hidden;
+    border-radius: 10px;
+    padding: 15px;
+    overflow-y: auto;
+    /* Permitir el scroll vertical */
+    max-height: calc(100% - 195px);
+    direction: rtl;
+
+}
+
+/* Personalizar la barra de desplazamiento */
+.barra-cuerpo::-webkit-scrollbar {
+    width: 8px;
+}
+
+.barra-cuerpo::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 4px;
+    border: 2px solid #f1f1f1;
+}
+
+.barra-cuerpo::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.footer {
+    position: absolute;
+    /* Asegura que el footer se mantenga en su lugar */
+    width: 100%;
+    /* Asegúrate de que el footer ocupe todo el ancho */
+    bottom: 0px;
+    margin-left: 0;
+    /* Resetea cualquier margen que pueda estar causando problemas */
+    text-align: center;
+    /* Centra el texto */
+    justify-content: center;
+    /* Centrar horizontalmente */
+    font-size: 0.85rem;
+    color: var(--text-footer);
+    transition: margin-left 0.3s ease;
+    /* Transición suave para el margen */
+}
+
+.footer strong {
+    color: var(--text-footer);
+    /* Color diferente para destacar el nombre de la empresa */
+}
+
+.barra-footer {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    background-color: var(--background-color);
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Fondo del modal (oscurecido y centrado) */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.3s ease;
+}
+
+
+/* Efecto de fadeIn para animar la aparición */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Botón de cerrar */
+.cerrar {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 22px;
+    cursor: pointer;
+    color: #777;
+    transition: color 0.3s ease;
+}
+
+.cerrar:hover {
+    color: #333;
+}
+
+/* Título del modal */
+.modal-contenido h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #444;
+    font-weight: 600;
+}
+
+
+
+.boton-ocultar:hover {
+    background-color: #555;
+    color: #fff;
+    transform: scale(1.05);
+}
+
+#contenido-lateral {
+    background-size: cover;
+    margin-left: 0px;
+    width: 100%;
+    transition: margin-left 0.3s ease;
+}
+
+.barra-contenida {
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.5);
+
+    /* Cambié "right" por "left" para que esté en la izquierda */
+    width: 50px;
+    /* Ancho inicial de la barra */
+    height: 100%;
+    background-color: var(--sidebar);
+    color: white;
+    box-sizing: border-box;
+    display: block;
+    transition: width 0.3s ease;
+    /* Transición suave para el cambio de tamaño */
+}
+
+.barra-contenida * :hover {
+    left: 15px;
+    margin-top: 40px;
+    background-color: #2a612c;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.barra-contenida button {
+    left: 5px;
+    margin-top: 35px;
+    background-color: #dbdadb;
+    border-radius: 10px;
+}
+
+.barra-contenida #Nueva-conversacion {
+    margin-top: 60px;
+}
+
+
+#welcomeMessage {
+    opacity: 1 !important;
+}
+
+.welcome-message {
+    position: absolute;
+    z-index: 10000;
+    align-self: center;
+    transform: translate(-50%, -30%);
+    text-align: center;
+    left: 50%;
+    font-size: 250%;
+    transition: transform 0.3s ease;
+
+    color: #7f8c8d;
+    margin-top: 15%;
+    /* background: var(--color-oink); */
+    -webkit-background-clip: text;
+    font-weight: bold;
+    color: transparent;
+}
+
+.chat-box {
+    scroll-behavior: smooth;
+
+    margin-top: 2%;
+    flex: 1;
+    padding: 15px;
+    max-height: 110%;
+    overflow-y: auto;
+    /* Permite el desplazamiento vertical */
+    display: flex;
+    flex-direction: column;
+    background: var(--background-chat);
+    width: 80%;
+    margin-left: 10%;
+    height: 100%;
+    box-shadow: 0px 0px 10px rgba(35, 35, 35, 0.2);
+    flex-shrink: 0;
+}
+
+.chat-box * {
+    flex-shrink: 0;
+}
+
+.message {
+    padding: 10px;
+    border-radius: 5px;
+    margin: 5px 0;
+    max-width: 70%;
+    flex-shrink: 0;
+
+}
+
+.user {
+    background: var(--bubble-user);
+    color: var(--text-color);
+    position: relative;
+    margin-left: auto;
+    float: right;
+    min-width: min-content;
+    max-width: 75%;
+    width: max-content;
+    display: block;
+}
+
+.user span {
+    display: inline;
+    white-space: pre-wrap;
+    max-width: 900px;
+    overflow-wrap: break-word;
+    overflow: visible;
+    text-overflow: ellipsis;
+}
+
+.bot {
+    background: var(--bubble-bot);
+    color: var(--text-color);
+    float: left;
+    align-self: flex-start;
+    min-width: min-content;
+    max-width: 75%;
+    width: max-content;
+    display: block;
+}
+
+.user span,
+.bot span {
+    display: inline-block;
+    white-space: pre-wrap;
+    /* Permite saltos de línea */
+    word-break: break-word;
+    /* Corta palabras largas para evitar desbordamiento */
+    overflow-wrap: break-word;
+    /* Asegura que el texto se ajuste */
+    max-width: 900px;
+}
+
+.bot span {
+    display: inline-block;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    max-width: 900px;
+    overflow: visible;
+    text-overflow: ellipsis;
+}
+
+.chat-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.contenedor-centrado {
+    height: 100%;
+    max-height: 65%;
+    transition: width 0.3s ease;
+
+}
+
+#EtiquetaPrincipal {
+    position: relative;
+    margin-top: 0px;
+    top: 20px;
+    left: 10px;
+    z-index: 20000;
+    position: absolute;
+    border-bottom-right-radius: 15px;
+}
+
+#EtiquetaPrincipal button {
+    background-color: var(--sidebar-bubble);
+    color: var(--text-color);
+    cursor: pointer;
+    border: none;
+    border-radius: 15px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    width: 40px;
+    height: 25px;
+}
+
+/* Botón para ocultar la barra */
+button.boton-ocultar {
+
+    background-color: red;
+    color: white;
+    cursor: pointer;
+    border: none;
+    border-radius: 15px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    width: 40px;
+    height: 25px;
+}
+
+/* Estilos para el panel de ajustes */
+.ajustes {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+}
+
+.ajustes button {
+    background-color: var(--bubble-bot-solid);
+    color: var(--text-color);
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: right;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.ajustes button:hover {
+    background-color: var(--bubble-user);
+}
+
+.panel-ajustes {
+    display: none;
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background-color: var(--background-color);
+    border: 1px solid var(--background-color);
+    border-radius: 8px;
+    width: 200px;
+    z-index: 999;
+    padding: 10px;
+}
+#themas-l-d{
+    display: none;
+}
+#themas-l-d.active{
+    display: block;
+}
+
+/* Estilos para los Ajustes de Voz */
+/* 📢 Ajustes de Voz - Mejor diseño */
+#submenuSpeech {
+    background: #dbdee2;
+    border-radius: 8px;
+    padding: 15px;
+    width: 400px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.submenu button {
+    background-color: #007bff;
+    color: white;
+    font-size: 15px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    width: 100%;
+    text-align: left;
+}
+
+.submenu button:hover {
+    background-color: #0056b3;
+}
+
+
+/* Animación al abrir */
+@keyframes slideInCenter {
+    from {
+        transform: translate(-50%, 40%) scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Animación al cerrar */
+@keyframes slideOutCenter {
+    from {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translate(-50%, 40%) scale(0.9);
+        opacity: 0;
+    }
+}
+
+#submenuSpeech.closing {
+    animation: slideOutCenter 0.4s ease forwards;
+}
+
+#submenuSpeech h3 {
+    margin-bottom: 10px;
+    font-size: 1.3em;
+    font-weight: bold;
+    text-align: center;
+    color: var(--ajustes-text, #fff);
+}
+
+#submenuSpeech .slider::-webkit-slider-thumb {
+    appearance: none;
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 4px var(--ajustes-slider-glow, #000000);
+}
+
+#submenuSpeech input[type="text"],
+#submenuSpeech select {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 10px;
+    margin-top: 8px;
+    margin-bottom: 16px;
+    font-size: 1em;
+    background: #fff;
+    color: #000;
+}
+
+#submenuSpeech label,
+#submenuSpeech span {
+    display: block;
+    margin-top: 15px;
+    font-weight: 500;
+    font-size: 1em;
+    color: black;
+    font-weight: bold;
+}
+
+#submenuSpeech input[type="checkbox"] {
+    margin-right: 10px;
+    transform: scale(1.2);
+}
+
+#submenuSpeech .btn-cerrar {
+    background: none;
+    border: none;
+    color: red;
+    font-size: 1.4em;
+    float: right;
+    cursor: pointer;
+}
+
+/* 🔴 Botón de cierre arriba a la derecha */
+.btn-cerrar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: red;
+}
+
+.btn-cerrar:hover {
+    color: darkred;
+}
+
+.panel-ajustes ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.panel-ajustes li {
+    padding: 10px;
+    border-bottom: 1px solid var(--background-color);
+}
+
+.panel-ajustes li:last-child {
+    border-bottom: none;
+}
+
+.panel-ajustes button {
+    background-color: var(--bubble-icons);
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 8px;
+    color: var(--text-color);
+    font-size: 14px;
+}
+
+.panel-ajustes button:hover {
+    background-color: var(--background-color);
+}
+
+/* Estilo para el icono de la rueda de engranaje */
+.fas.fa-cogs {
+    font-size: 20px;
+    color: var(--text-color);
+}
+
+/* Estilos para los controles deslizantes */
+/* Cambiar el color del track (camino) */
+.slider {
+    width: 100%;
+    margin-top: 10px;
+    -webkit-appearance: none;
+    /* Para Webkit */
+    appearance: none;
+    /* Para otros navegadores */
+    background: var(--bubble-user);
+    /* Color del track */
+    height: 12px;
+    /* Altura del track */
+    border-radius: 5px;
+    /* Bordes redondeados */
+}
+
+/* Cambiar el color del thumb (parte deslizante) */
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    /* Para Webkit */
+    appearance: none;
+    /* Para otros navegadores */
+    width: 20px;
+    /* Ancho del thumb */
+    height: 10px;
+    /* Alto del thumb */
+    border-radius: 5px;
+    background: var(--sidebar-bubble);
+    cursor: pointer;
+}
+
+/* Para otros navegadores */
+.slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--bubble-user);
+    /* Color del thumb */
+    cursor: pointer;
+}
+
+
+.panel-ajustes li {
+    padding: 10px;
+    border-bottom: 1px solid var(--background-color);
+}
+
+.panel-ajustes li:last-child {
+    border-bottom: none;
+}
+
+.panel-ajustes span {
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+/* Añadir algo de espacio entre los controles */
+.panel-ajustes button {
+    background-color: transparent;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    color: var(--text-color);
+    font-size: 14px;
+}
+
+.panel-ajustes button:hover {
+    background-color: var(--background-color);
+} 
+
+/* Estilo para el submenú */
+.submenu {
+    display: none;
+    /* Se inicia oculto */
+    position: fixed;
+    /* 'fixed' es mejor para centrarlo en toda la pantalla */
+    top: 50%;
+    margin: 5px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--background-color);
+    border: 1px solid var(--background-color);
+    color: var(--text-color);
+    border-radius: 8px;
+    min-height: 40%;
+    max-width: 60%;
+    width: 60%;
+    max-height: 80vh;
+    /* Evita que sea demasiado alto */
+    overflow-y: auto;
+    /* Permite desplazamiento si hay demasiado contenido */
+    padding: 15px;
+    /* Espaciado interno */
+    z-index: 999;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    scroll-behavior: smooth;
+}
+
+.submenu * {
+    margin-left: 5px;
+}
+
+/* Estilo para mostrar el submenú cuando esté activo */
+.submenu.active {
+    display: block;
+}
+
+.sol {
+    z-index: 5;
+    transform: translate(15%, 23%);
+    color: white;
+    display: none;
+}
+
+.dark-mode .sol {
+    display: inline;
+    color: white;
+}
+
+.luna {
+    transform: translate(15%, 23%);
+    color: black;
+}
+
+.dark-mode .luna {
+    display: none;
+}
+
+.contenedor-botones {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-top: 10px;
+    text-align: left;
+
+}
+
+.chat-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.botones-izquierda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.botones-derecha {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+
+.message.bot.disliked {
+    background-color: rgb(254, 186, 186);
+}
+
+.mic-button {
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-left: auto;
+}
+
+
+.send-button:hover {
+    background: #333;
+}
+
+.send-button i {
+    font-size: 16px;
+}
+
+
+.historial {
+    min-height: 0px;
+    overflow-y: auto;
+    text-align: center;
+    color: var(--text-color);
+}
+
+.barra-separadora {
+    height: 3px;
+    background-color: var(--sidebar-bubble);
+    margin: 10px 0;
+    border-radius: 5px;
+}
+
+.contenedorOpciones {
+    position: fixed;
+    bottom: 90px;
+    display: flex;
+    width: 200px;
+    background-color: var(--bubble-bot);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    z-index: 1000;
+    transition: all 0.3s ease-in-out;
+}
+
+.contenedorOpciones:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+#Op1,
+#Op2 {
+    color: var(--text-color);
+    font-size: 16px;
+    padding: 10px;
+    max-width: 90px;
+    text-align: center;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+
+#Op1:hover,
+#Op2:hover {
+    background-color: var(--bubble-user);
+}
+
+#Op1:active,
+#Op2:active {
+    background-color: #777;
+}
+
+
+/* Estilos para el modal de Ayuda */
+#ayudaModal {
+    display: none; /* Ocultar por defecto */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+#ayudaModal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+#ayudaModal .modal-content {
+    background: #fff;
+    max-width: 600px;
+    width: 90%;
+    margin: auto;
+    padding: 20px;
+    border-radius: 12px;
+    animation: fadeSlideIn 0.4s ease;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+#ayudaModal h2 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.faq-item {
+    margin-bottom: 10px;
+}
+
+.faq-question {
+    width: 100%;
+    background-color: #eee;
+    border: none;
+    padding: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-answer {
+    display: none;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-left: 4px solid #007BFF;
+    margin-top: 5px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.faq-question.active + .faq-answer {
+    display: block;
+}
+
+
+/* ESTILOS PARA EL MODAL DE INICIO/REGISTRO */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.modal.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.modal-content {
+  background-color: #fff;
+  width: 80%;
+  max-width: 800px;
+  display: flex;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+.modal-left,
+.modal-right {
+  flex: 1;
+  padding: 1rem;
+}
+
+.modal-left {
+  border-right: 1px solid #ddd;
+}
+
+.modal-right {
+  padding-left: 2rem;
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.modal h2 {
+  margin-bottom: 1rem;
+}
+
+.modal input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.modal button {
+  width: 100%;
+  padding: 10px;
+  background-color: #333;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.modal button:hover {
+  background-color: #555;
+}

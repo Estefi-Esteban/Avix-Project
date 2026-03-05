@@ -1,0 +1,254 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Accesible</title>
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/locales/es.js"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Overlay que bloquea la página -->
+  <div id="loginOverlay"
+    style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:999;">
+  </div>
+
+  <header class="header">
+    <div class="logo-area">
+      <span class="brand-name" data-lectura="Nombre Marca AVIX">AVIX</span>
+    </div>
+
+    <nav class="nav">
+      <ul>
+        <li><a href="{% url 'index' %}" data-lectura="Enlace al inicio">Inicio</a></li>
+        <li><a href="{% url 'dashboard' %}" data-lectura="Enlace al dashboard">Dashboard</a></li>
+        <li><a href="{% url 'chat' %}" data-lectura="Enlace al chat">Chat</a></li>
+      </ul>
+    </nav>
+
+    <div class="user-actions">
+      <div class="user-dropdown">
+        <span id="userName">Iniciar sesión</span>
+        <div id="dropdownContent" class="dropdown-content">
+          <a href="#" id="logout" data-lectura="Boton cerrar sesion">Cerrar sesión</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Botón de accesibilidad -->
+  <button id="accessibility-toggle">
+    <i class="fa-solid fa-universal-access" data-lectura="Boton herramienta accesibilidad"></i>
+  </button>
+
+
+  <!-- Scripts necesarios -->
+
+
+  <!-- MENSAJE DE BIENVENIDA -->
+  <section class="welcome-message">
+    <h1>Buenos dias {{ user.username }}</h1>
+  </section>
+
+  <!-- DASHBOARD -->
+  <main class="dashboard">
+
+    <!-- Gráfica de actividad -->
+    <section class="card grande">
+      <h2 data-lectura="Gráfica progreso semanal de actividad">Gráfica progreso semanal de actividad</h2>
+      <canvas id="activityChart" aria-label="Gráfica de actividad semanal" role="img"></canvas>
+    </section>
+
+    <!-- Tarjeta derecha: FECHA -->
+    <section class="card grande">
+      {% load l10n %}
+      {% localize on %}
+      <h2 data-lectura="Fecha de hoy">{{ hoy|date:"l, d F Y" }}</h2>
+      {% endlocalize %}
+      <div class="consejo-container">
+        <h3 class="consejo-titulo" data-lectura="Consejo del día">🧠 Consejo del día</h3>
+        <p id="consejoDia" class="consejo-texto" data-lectura="Texto del consejo del día">Cargando consejo...</p>
+      </div>
+    </section>
+
+    <!-- Ejercicios hechos -->
+    <section class="card grande">
+      <h2 class="mb-4" data-lectura="Lista de ejercicios">Ejercicios</h2>
+      <div class="ejercicios grid-container">
+        {% for ejercicio in ejercicios %}
+        <div class="ejercicio-card" data-lectura="Ejercicio {{ ejercicio.title }}">
+          <p class="ejercicio-titulo">{{ ejercicio.title }}</p>
+          <div class="botones-container">
+            <button onclick="descargarPDF('{{ ejercicio.id }}')"
+              data-lectura="Descargar PDF del ejercicio {{ ejercicio.title }}">Descargar PDF</button>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer class="footer">
+    <p>© 2025 Dashboard Accesible</p>
+  </footer>
+
+  <canvas id="activityChart"></canvas>
+  <!-- Menú de accesibilidad -->
+  <div class="main-container">
+    <div class="header">Herramienta de Accesibilidad</div>
+
+    <div class="content-container">
+      <!-- Botones -->
+      <div class="accessibility-btn" data-action="contraste" data-modo="nivel">
+        <div class="checkmark"><i class="fa fa-check"></i></div>
+        <i class="fa-solid fa-desktop"></i>
+        <span>Contraste</span>
+        <div class="level-indicator">
+          <div class="level-bar"></div>
+          <div class="level-bar"></div>
+          <div class="level-bar"></div>
+        </div>
+      </div>
+
+      <div class="accessibility-btn" data-action="agrandar" data-modo="nivel">
+        <div class="checkmark"><i class="fa fa-check"></i></div>
+        <i class="fa-solid fa-font"></i>
+        <span>Agrandar texto</span>
+        <div class="level-indicator">
+          <div class="level-bar"></div>
+          <div class="level-bar"></div>
+          <div class="level-bar"></div>
+        </div>
+      </div>
+
+      <div class="accessibility-btn" data-action="espaciado" data-modo="nivel">
+        <div class="checkmark"><i class="fa fa-check"></i></div>
+        <i class="fa-solid fa-text-width"></i>
+        <span>Espaciado texto</span>
+        <div class="level-indicator">
+          <div class="level-bar"></div>
+          <div class="level-bar"></div>
+          <div class="level-bar"></div>
+        </div>
+      </div>
+
+      <div class="accessibility-btn" data-action="animaciones" data-modo="simple">
+        <div class="checkmark"><i class="fa fa-check"></i></div>
+        <i class="fa-solid fa-circle-pause"></i>
+        <span>Detener animaciones</span>
+        <div class="level-indicator">
+          <div class="level-bar"></div>
+        </div>
+      </div>
+
+      <div class="accessibility-btn" data-action="navigation-mode" data-modo="nivel">
+        <div class="checkmark"><i class="fa fa-check"></i></div>
+        <i class="fa-solid fa-keyboard"></i>
+        <span>Modo de navegación</span>
+        <div class="level-indicator">
+          <div class="level-bar"></div>
+          <div class="level-bar"></div>
+          <div class="level-bar"></div>
+        </div>
+      </div>
+
+      <div class="accessibility-btn" data-action="screen-reader" data-modo="simple">
+        <div class="checkmark"><i class="fa fa-check"></i></div>
+        <i class="fa-solid fa-volume-up"></i>
+        <span>Lectura de Pantalla</span>
+        <div class="level-indicator">
+          <div class="level-bar"></div>
+        </div>
+      </div>
+
+      <div class="accessibility-btn" data-action="dislexia" data-modo="nivel">
+        <div class="checkmark"><i class="fa fa-check"></i></div>
+        <i class="fa-solid fa-d"></i>
+        <span>Apto dislexia</span>
+        <div class="level-indicator">
+          <div class="level-bar"></div>
+          <div class="level-bar"></div>
+          <div class="level-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">© 2025 Herramienta de Accesibilidad</div>
+  </div>
+
+  <!-- Modal de Login/Registro -->
+  <div class="modal" id="authModal">
+    <div class="modal-content">
+      <div class="modal-left">
+        <h2>Crear Cuenta</h2>
+        <form id="registerForm" method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          <input type="text" id="register-username" name="username" placeholder="Nombre de Usuario" required>
+          <input type="email" id="register-email" name="email" placeholder="Correo Electrónico" required>
+          <input type="password" id="register-password" name="password" placeholder="Contraseña" required>
+
+          <select id="register-disability-type" name="disability_type_id" required>
+            <option value="">Selecciona un tipo de discapacidad</option>
+            {% for disability in disability_types %}
+            <option value="{{ disability.id }}">{{ disability.type_name }}</option>
+            {% endfor %}
+          </select>
+
+          <label for="custom_disability">O ingresa tu tipo de discapacidad</label>
+          <input type="text" id="custom_disability" name="custom_disability"
+            placeholder="Escribe tu tipo de discapacidad">
+
+          <button type="submit">Registrarse</button>
+        </form>
+      </div>
+
+      <div class="modal-right">
+        <h2>Iniciar Sesión</h2>
+        <form id="loginForm" method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          <input type="email" id="login-email" name="email" placeholder="Correo Electrónico" required>
+          <input type="password" id="login-password" name="password" placeholder="Contraseña" required>
+          <button type="submit">Entrar</button>
+        </form>
+      </div>
+      <span class="close" id="closeModal">&times;</span>
+    </div>
+  </div>
+
+
+  <!-- Script gráfico y descarga PDF -->
+  <script src="{% static 'js/dashboard.js' %}"></script>
+  <script src="{% static 'js/modalSesion.js' %}"></script>
+  <script src="{% static 'js/funcionalidadMenuAcces.js' %}"></script>
+  <script>
+    async function obtenerConsejoDia() {
+      try {
+        const response = await fetch("http://localhost:8001/llm/daily_tip");
+        if (response.ok) {
+          const data = await response.json();
+          document.getElementById("consejoDia").innerText = data.response;
+        } else {
+          document.getElementById("consejoDia").innerText = "No se pudo obtener el consejo diario.";
+        }
+      } catch (error) {
+        document.getElementById("consejoDia").innerText = "Error al cargar el consejo.";
+        console.error("Error al obtener el consejo del día:", error);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", obtenerConsejoDia);
+
+  </script>
+  <script src="{% static 'js/dashboard_realtime.js' %}"></script>
+</body>
+
+</html>

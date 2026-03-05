@@ -1,0 +1,367 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat IA</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body>
+    <div id="welcomeMessage" class="welcome-message">Hola, ¿en qué puedo ayudarte?</div>
+    <!-- Overlay que bloquea la página -->
+    <div id="loginOverlay"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:999;">
+    </div>
+
+    <div class="container">
+        <!-- Barra lateral (Historial de conversaciones) -->
+        <aside class="sidebar barra-izquierda" id="barra">
+            <!-- Agregar un área de arrastre en la parte derecha de la barra -->
+            <div class="drag-handle" id="drag-handle"></div>
+
+            <div class="btn-container">
+                <button class="icon-btn" aria-label="Nueva conversación" id="Nueva-conversacion" onclick="nuevaConver()"
+                    title="💬➕ Pulse aquí para abrir una nueva conversación">
+                    <svg class="advanced-icon" viewBox="0 0 64 64" fill="none">
+                        <path d="M16 12H48V52H16V12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                        <path d="M20 12V52" stroke="currentColor" stroke-width="2" />
+                        <path d="M24 16H44" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                        <path d="M24 22H44" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                        <path d="M24 28H44" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                        <path d="M38 6L58 10L54 30L42 18L38 6Z" fill="currentColor" />
+                        <path d="M42 18L54 30L46 38L34 26L42 18Z" fill="currentColor" opacity="0.8" />
+                        <path d="M46 38L34 26L30 34L42 46L46 38Z" fill="currentColor" opacity="0.6" />
+                    </svg>
+                </button>
+            </div>
+            <div class="barra-cuerpo">
+                <div class="barra-separadora"></div>
+                <div class="historial">
+                    <h3>Historial</h3>
+                    <ul id="historial-lista"></ul> <!-- Añadido id para facilitar el acceso -->
+                </div>
+            </div>
+            <footer id="footer" style="display: block;" class="barra-footer"></footer>
+        </aside>
+
+
+        <div id="menuContextual" class="menu-contextual">
+            <ul>
+                <li onclick="opcion2()">Eliminar <svg id="del-conver" xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24">
+                        <path d="M18 6L6 18M6 6l12 12" stroke="red" stroke-width="2" />
+                    </svg></li>
+                <li onclick="opcion3()">Renombrar <svg id="renombrar-conversacion" viewBox="0 0 24 24" fill
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12.2424 20H17.5758M4.48485 16.5L15.8242 5.25607C16.5395 4.54674 17.6798 4.5061 18.4438 5.16268V5.16268C19.2877 5.8879 19.3462 7.17421 18.5716 7.97301L7.39394 19.5L4 20L4.48485 16.5Z"
+                            stroke="#464455" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </li>
+            </ul>
+        </div>
+
+        <div id="EtiquetaPrincipal">
+            <button class="boton-ocultar" id="boton-ocultar" title="🔳 Mostrar Barra De Navegación"><i
+                    class="fa-solid fa-bars"></i></button>
+        </div>
+
+        <div id="ajustes" class="ajustes">
+            <!-- Ajustes de Voz fuera del menú -->
+            <button id="toggleSpeech" onclick="toggleSubmenu()">Ajustes de Voz <i class="fas fa-volume-up"></i></button>
+            <ul id="submenuSpeech" class="submenu">
+                <li>
+                    <button class="btn-cerrar" onclick="cerrarAjustesVoz()" title="Cerrar Ajustes">❌</button>
+                    <button onclick="ajuste1()">Volumen</button>
+                    <input type="range" min="0" max="10" value="2" id="slider1" class="slider"
+                        onchange="mostrarValor(1)">
+                    <span id="valor1">2</span>
+                </li>
+                <li>
+                    <button onclick="ajuste2()">Velocidad</button>
+                    <input type="range" min="0" max="10" value="1" id="slider2" class="slider"
+                        onchange="mostrarValor(2)">
+                    <span id="valor2">1</span>
+                </li>
+                <li>
+                    <button onclick="ajuste3()">Tono</button>
+                    <input type="range" min="0" max="10" value="2" id="slider3" class="slider"
+                        onchange="mostrarValor(3)">
+                    <span id="valor3">2</span>
+                </li>
+                <span>
+                    Frase de Activación
+                </span>
+                <input type="text" value="Hola Cosmos" id="frase_act">
+                <li>
+                    <input type="checkbox" id="check_enviarauto"> Mandar mensaje auto
+                </li>
+                <li>
+                    <input type="checkbox" id="check_reproduceauto"> Leer mensaje auto
+                </li>
+
+                <li>
+                    <input type="checkbox" id="check_instruciones"> Activar Instruciones por voz
+                </li>
+
+
+                <select id="language">
+                    <option value="es-ES">Español</option>
+                    <option value="en-US">Inglés</option>
+                    <option value="fr-FR">Francés</option>
+                    <option value="de-DE">Alemán</option>
+                    <option value="it-IT">Italiano</option>
+                    <option value="pt-PT">Portugués</option>
+                    <option value="ru-RU">Ruso</option>
+                    <option value="zh-CN">Chino (Mandarín)</option>
+                    <option value="ja-JP">Japonés</option>
+                    <option value="ko-KR">Coreano</option>
+                    <option value="ar-SA">Árabe</option>
+                    <option value="bg-BG">Bulgaro</option>
+                    <option value="hi-IN">Hindi</option>
+                    <option value="nl-NL">Neerlandés</option>
+                    <option value="sv-SE">Sueco</option>
+                    <option value="pl-PL">Polaco</option>
+                </select>
+            </ul>
+            <!-- Botón de cerrar sesión -->
+            <button id="logout" style="color: red; display: inline;">Cerrar Sesión
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+
+
+        <!-- Contenedor Principal -->
+        <main class="chat-container" id="contenido-lateral">
+            <div class="header" style="width: max-content ; height: 40px ; padding: 10px; border-radius: 10px; ">
+                <a href="{% url 'index' %}" class="nbr-empresa">AVIX</a>
+                <button id="colorFondo" onclick="toggle()" class="btn-fosforo" data-active="false"
+                    title="🌚 Activar el modo oscuro">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="sol">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path>
+                        <path d="M12 20v2"></path>
+                        <path d="m4.93 4.93 1.41 1.41"></path>
+                        <path d="m17.66 17.66 1.41 1.41"></path>
+                        <path d="M2 12h2"></path>
+                        <path d="M20 12h2"></path>
+                        <path d="m6.34 17.66-1.41 1.41"></path>
+                        <path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="luna" style="display: block;">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="contenedor-centrado">
+                <section class="chat-box" id="chat-box"></section>
+            </div>
+            <div class="input-container">
+                <div class="chat-input">
+                    <textarea id="userInput" placeholder="Escribe tu mensaje aqui..." oninput="autoGrow(this)"
+                        onkeypress="handleKeyPress(event)"></textarea>
+                    <div class="chat-options">
+                        <div class="botones-izquierda">
+                            <!-- Adjuntar Archivos -->
+                            <button class="option-button" id="attachButton" title="📎📄 Adjuntar archivos">
+                                <i class="fas fa-paperclip"></i> Adjuntar Archivos
+                            </button>
+
+                            <!-- Otros botones (solo visibles en escritorio) -->
+                            <button class="option-button" title="📚✂️📃 Resumir un texto" id="simplify-button">
+                                <i class="fas fa-file"></i> Resumir Texto
+                            </button>
+                            <button class="option-button" title="🧠💬 Crear rutina diaria" id="routine-button">
+                                <i class="fas fa-calendar-alt"></i> Crear Rutina
+                            </button>
+
+                            <input type="file" id="filemenu" style="display: none;">
+                        </div>
+
+                        <div class="botones-derecha">
+                            <button class="mic-button option-button" title="🎤 Entrada por voz"
+                                onclick="startSpeechRecognition()">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button class="send-button option-button" onclick="sendMessage()" title="📤 Enviar mensaje">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <div class="prueba-color"></div>
+    <!-- Modal de Login/Registro -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <div class="modal-left">
+                <h2>Crear Cuenta</h2>
+                <form id="registerForm" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="text" id="register-username" name="username" placeholder="Nombre de Usuario" required>
+                    <input type="email" id="register-email" name="email" placeholder="Correo Electrónico" required>
+                    <input type="password" id="register-password" name="password" placeholder="Contraseña" required>
+
+                    <select id="register-disability-type" name="disability_type_id" required>
+                        <option value="">Selecciona un tipo de discapacidad</option>
+                        {% for disability in disability_types %}
+                        <option value="{{ disability.id }}">{{ disability.type_name }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <label for="custom_disability">O ingresa tu tipo de discapacidad</label>
+                    <input type="text" id="custom_disability" name="custom_disability"
+                        placeholder="Escribe tu tipo de discapacidad">
+
+                    <button type="submit">Registrarse</button>
+                </form>
+            </div>
+
+            <div class="modal-right">
+                <h2>Iniciar Sesión</h2>
+                <form id="loginForm" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="email" id="login-email" name="email" placeholder="Correo Electrónico" required>
+                    <input type="password" id="login-password" name="password" placeholder="Contraseña" required>
+                    <button type="submit">Entrar</button>
+                </form>
+            </div>
+            <span class="close" id="closeModal">&times;</span>
+        </div>
+    </div>
+    <script>
+        async function logoutUser() {
+            const sessionToken = localStorage.getItem('session_token');
+
+            try {
+                const response = await fetch('/logout_user/', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': sessionToken,
+                    }
+                });
+
+                if (response.ok) {
+                    // Limpiar datos locales
+                    localStorage.removeItem('session_token');
+                    localStorage.removeItem('user_id');
+                    localStorage.removeItem('username');
+
+                    // Borrar cookies
+                    document.cookie.split(";").forEach(c => {
+                        document.cookie = c
+                            .replace(/^ +/, "")
+                            .replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/");
+                    });
+
+                    // Redirigir a inicio
+                    window.location.href = "/";
+                } else {
+                    console.error("Error al cerrar sesión");
+                }
+
+            } catch (error) {
+                console.error("Error en logout:", error);
+            }
+        }
+
+        // Asignar evento al botón una vez el DOM esté listo
+        document.addEventListener("DOMContentLoaded", function () {
+            const logoutButton = document.getElementById("logout");
+            if (logoutButton) {
+                logoutButton.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    logoutUser();
+                });
+            }
+        });
+    </script>
+    <script>
+        // document.addEventListener("DOMContentLoaded", () => {
+        //     const optionButtons = document.querySelectorAll(".option-button");
+
+        //     optionButtons.forEach(button => {
+        //         button.addEventListener("click", () => {
+        //             // Quita la clase activa de todos
+        //             optionButtons.forEach(btn => btn.classList.remove("active"));
+        //             // Añade la clase activa solo al que se ha clicado
+        //             button.classList.add("active");
+        //         });
+        //     });
+        // });
+
+        // script para alternar tema oscuro/claro
+        async function toggle() {
+            let element = document.body;
+            element.style = ''
+
+            element.classList.toggle("dark-mode");
+
+            let sol = document.querySelector('.sol');
+            let luna = document.querySelector('.luna');
+
+            const botonFondo = document.getElementById("colorFondo");
+
+            if (element.classList.contains('personal-mode')) {
+                cargarThema();
+            }
+
+            if (element.classList.contains("dark-mode")) {
+                luna.style.display = 'none';
+                sol.style.display = 'block';
+
+                botonFondo.title = "🌞 Desactivar el modo oscuro";
+            }
+            else {
+                luna.style.display = 'block';
+                sol.style.display = 'none';
+
+                botonFondo.title = "🌚 Pulse aquí para activar el modo oscuro";
+            }
+        }
+
+        //Script para crear una nueva conversacion
+        let chat_box = document.getElementById('chat-box');
+        let nueva_conversacion = document.getElementById('Nueva-conversacion');
+        let welcome_message = document.getElementById('welcomeMessage');
+
+        function empezar_nueva_conversacion() {
+            chat_box.innerHTML = '';
+
+            setTimeout(() => {
+                welcome_message.style.display = 'block';
+
+                gsap.fromTo(welcome_message,);
+            }, 620);
+        }
+
+        nueva_conversacion.addEventListener('click', function () {
+            empezar_nueva_conversacion();
+        });
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.js"></script>
+    <script src="{% static 'js/barralateral.js' %}"></script>
+    <script src="{% static 'js/enviar_mensaje.js' %}"></script>
+    <script src="{% static 'js/ajustes.js' %}"></script>
+    <script src="{% static 'js/microfono.js' %}"></script>
+    <script src="{% static 'js/ragquerry.js' %}"></script>
+    <script src="{% static 'js/burbuja_ficheros.js' %}"></script>
+    <script src="{% static 'js/colores_welcome.js' %}"></script>
+    <script src="{% static 'js/modalAyuda.js' %}"></script>
+    <script src="{% static 'js/websocket_manager.js' %}"></script>
+    <script src="{% static 'js/modalSesion.js' %}"></script>
+</body>
+
+</html>
